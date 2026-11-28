@@ -23,6 +23,10 @@ describe('resolveAisle', () => {
     expect(r.canonical).toBe('papier toilette');
   });
 
+  it('garde le mot du foyer quand ce n’est pas une abréviation', () => {
+    expect(resolveAisle('sopalin', {}, index).canonical).toBeNull();
+  });
+
   it('préfère le choix mémorisé du foyer', () => {
     expect(resolveAisle('Pommes', { pomme: { name: 'Pommes', aisle: 'autre', unit: null } }, index).aisle).toBe('autre');
   });

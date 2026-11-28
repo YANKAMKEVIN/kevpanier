@@ -50,7 +50,7 @@ export function buildIndex(catalog: readonly CatalogLike[]): CatalogIndex {
 export interface Resolution {
   aisle: Aisle;
   unit: Unit | null;
-  /** Nom canonique du catalogue si la saisie était un alias (« pq » → « papier toilette »). */
+  /** Nom canonique du catalogue si la saisie était une abréviation (« pq » → « papier toilette »). */
   canonical: string | null;
 }
 
@@ -64,7 +64,8 @@ export function resolveAisle(name: string, memory: AppState['memory'], index: Ca
   const remembered = memory[key];
   if (remembered) return { aisle: remembered.aisle, unit: remembered.unit, canonical: null };
   const hit = index.exact.get(key);
-  if (hit) return { aisle: hit.aisle, unit: hit.unit, canonical: itemKey(hit.name) === key ? null : hit.name };
+  // On ne remplace le mot saisi que pour les abréviations (« pq », « pdt ») : « pain » reste « pain ».
+  if (hit) return { aisle: hit.aisle, unit: hit.unit, canonical: itemKey(hit.name) !== key && key.length <= 3 ? hit.name : null };
 
   // En français le nom principal vient en tête (« yaourt à la fraise ») : on préfère
   // la correspondance la plus tôt dans la saisie, puis la plus longue.

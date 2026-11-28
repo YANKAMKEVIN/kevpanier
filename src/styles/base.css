@@ -495,7 +495,7 @@ textarea.input {
   color: var(--ink-2);
 }
 
-.empty svg {
+.empty > svg {
   width: 150px;
   height: auto;
   margin-bottom: 6px;
