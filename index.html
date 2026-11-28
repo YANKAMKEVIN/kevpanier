@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Panier — les courses du foyer</title>
+    <meta name="description" content="La liste de courses de toute la famille : rayons, quantités, suggestions et menus de la semaine. Fonctionne hors ligne." />
+    <meta name="theme-color" content="#f7f2e8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Panier" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <style>
+      /* Premier rendu instantané avant le chargement du CSS. */
+      html { background: #f7f2e8; }
+      @media (prefers-color-scheme: dark) { html { background: #121814; } }
+    </style>
+  </head>
+  <body>
+    <noscript>Panier a besoin de JavaScript pour fonctionner.</noscript>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

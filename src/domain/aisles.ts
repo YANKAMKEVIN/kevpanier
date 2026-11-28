@@ -66,12 +66,19 @@ export function resolveAisle(name: string, memory: AppState['memory'], index: Ca
   const hit = index.exact.get(key);
   if (hit) return { aisle: hit.aisle, unit: hit.unit, canonical: itemKey(hit.name) === key ? null : hit.name };
 
+  // En français le nom principal vient en tête (« yaourt à la fraise ») : on préfère
+  // la correspondance la plus tôt dans la saisie, puis la plus longue.
   const words = ` ${key} `;
   let best: CatalogLike | null = null;
+  let bestPos = Infinity;
   let bestLen = 0;
   for (const [k, e] of index.exact) {
-    if (k.length > bestLen && k.length >= 3 && words.includes(` ${k} `)) {
+    if (k.length < 3) continue;
+    const pos = words.indexOf(` ${k} `);
+    if (pos < 0) continue;
+    if (pos < bestPos || (pos === bestPos && k.length > bestLen)) {
       best = e;
+      bestPos = pos;
       bestLen = k.length;
     }
   }

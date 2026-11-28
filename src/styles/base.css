@@ -1,0 +1,557 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.45 var(--font-ui);
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--leaf);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ——— Coquille ——— */
+
+.app {
+  min-height: 100dvh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(var(--safe-t) + 8px) var(--gutter) calc(var(--tabbar-h) + var(--safe-b) + 28px);
+  position: relative;
+}
+
+/* Grain de papier très léger, dessiné en CSS (aucune image à charger). */
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(120 90 40 / 0.035) 1px, transparent 1px);
+  background-size: 5px 5px;
+  z-index: -1;
+}
+
+.screen-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px 12px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 2px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 640;
+  font-size: clamp(30px, 8vw, 38px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-variation-settings: 'SOFT' 60, 'opsz' 96;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--leaf);
+  font-weight: 560;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  margin: 26px 2px 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-title small {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+/* ——— Barre d'onglets ——— */
+
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + var(--safe-b));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 520px);
+  height: var(--tabbar-h);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-2);
+  z-index: 20;
+  padding: 6px;
+}
+
+.tab {
+  display: grid;
+  place-items: center;
+  gap: 1px;
+  align-content: center;
+  border-radius: 16px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.2s, background 0.2s;
+}
+
+.tab svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tab[aria-current='page'] {
+  color: var(--leaf);
+  background: var(--leaf-soft);
+}
+
+.tab .badge {
+  position: absolute;
+  top: 5px;
+  left: calc(50% + 7px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--clay);
+  color: var(--on-accent);
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+/* ——— Boutons ——— */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  font-weight: 650;
+  font-size: 15.5px;
+  background: var(--paper-2);
+  color: var(--ink);
+  transition: transform 0.12s var(--ease), background 0.2s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.btn.primary {
+  background: var(--leaf);
+  color: var(--on-accent);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--leaf) 70%, transparent);
+}
+
+.btn.clay {
+  background: var(--clay);
+  color: var(--on-accent);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--leaf);
+  padding: 0 10px;
+}
+
+.btn.danger {
+  background: var(--clay-soft);
+  color: var(--clay);
+}
+
+.btn.block {
+  width: 100%;
+}
+
+.btn.small {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  border-radius: 11px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--ink-2);
+  flex: none;
+}
+
+.icon-btn:active {
+  background: var(--paper-2);
+}
+
+.icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ——— Pastilles ——— */
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 2px var(--gutter) 4px;
+  scroll-snap-type: x proximity;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 14.5px;
+  scroll-snap-align: start;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.chip .count {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+/* ——— Cartes et champs ——— */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  box-shadow: var(--shadow-1);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.field > span {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--leaf) 16%, transparent);
+}
+
+textarea.input {
+  padding: 12px 14px;
+  min-height: 90px;
+  resize: vertical;
+}
+
+.row-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.row-actions > * {
+  flex: 1;
+}
+
+/* ——— Feuille modale (bottom sheet) ——— */
+
+.sheet-root {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  animation: fade-in 0.22s var(--ease);
+}
+
+.sheet {
+  position: relative;
+  width: min(100%, 640px);
+  max-height: calc(100dvh - var(--safe-t) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border-radius: 26px 26px 0 0;
+  padding: 10px var(--gutter) calc(var(--safe-b) + 20px);
+  box-shadow: var(--shadow-2);
+  animation: sheet-up 0.32s var(--ease);
+}
+
+.sheet-grip {
+  width: 42px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+  margin: 0 auto 10px;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sheet-head h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 640;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ——— Toasts ——— */
+
+.toasts {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--tabbar-h) + var(--safe-b) + 22px);
+  width: min(calc(100% - 32px), 480px);
+  display: grid;
+  gap: 8px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  min-height: 50px;
+  border-radius: 15px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 550;
+  font-size: 15px;
+  box-shadow: var(--shadow-2);
+  animation: toast-in 0.3s var(--ease);
+}
+
+.toast.alerte {
+  background: var(--clay);
+  color: var(--on-accent);
+}
+
+.toast span {
+  flex: 1;
+}
+
+.toast button {
+  font-weight: 750;
+  color: var(--mustard);
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* ——— États vides ——— */
+
+.empty {
+  text-align: center;
+  padding: 26px 18px 12px;
+  color: var(--ink-2);
+}
+
+.empty svg {
+  width: 150px;
+  height: auto;
+  margin-bottom: 6px;
+}
+
+.empty h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 620;
+  margin: 4px 0 6px;
+  color: var(--ink);
+}
+
+.empty p {
+  margin: 0 auto;
+  max-width: 30ch;
+  font-size: 15px;
+}
+
+/* ——— Pas-à-pas ——— */
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--paper-2);
+  border-radius: 13px;
+  padding: 3px;
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.stepper button:active {
+  background: var(--card);
+}
+
+.stepper output {
+  min-width: 46px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

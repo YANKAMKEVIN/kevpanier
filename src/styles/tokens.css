@@ -1,0 +1,88 @@
+/*
+ * Direction artistique « Marché du samedi » :
+ * papier crème, encre vert-de-gris, feuille, terre cuite et moutarde.
+ * Titres en Fraunces (serif chaleureux), interface en Figtree.
+ */
+:root {
+  --paper: #f7f2e8;
+  --paper-2: #efe7d8;
+  --card: #fffdf8;
+  --ink: #1d2721;
+  --ink-2: #4c5a51;
+  --ink-3: #7d887f;
+  --line: #e2d8c6;
+  --leaf: #2f6b4f;
+  --leaf-2: #3f8a66;
+  --leaf-soft: #dcebdf;
+  --clay: #c4572f;
+  --clay-soft: #f6dfd3;
+  --mustard: #d9a441;
+  --mustard-soft: #f7ead0;
+  --sky: #3a5f9e;
+  --on-accent: #fffdf8;
+  --shadow-1: 0 1px 2px rgb(60 45 20 / 0.06), 0 2px 6px rgb(60 45 20 / 0.05);
+  --shadow-2: 0 4px 10px rgb(60 45 20 / 0.08), 0 14px 32px rgb(60 45 20 / 0.12);
+  --scrim: rgb(29 39 33 / 0.42);
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 24px;
+  --gutter: 16px;
+  --tabbar-h: 68px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='clair']) {
+    --paper: #121814;
+    --paper-2: #18201b;
+    --card: #1c2520;
+    --ink: #eef0e8;
+    --ink-2: #b5bfb6;
+    --ink-3: #849087;
+    --line: #2b362f;
+    --leaf: #6fbf93;
+    --leaf-2: #8fd3ab;
+    --leaf-soft: #1f3a2b;
+    --clay: #ec8a63;
+    --clay-soft: #3d2419;
+    --mustard: #e6b85c;
+    --mustard-soft: #3a2f17;
+    --sky: #8db0ea;
+    --on-accent: #0f1511;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-2: 0 10px 30px rgb(0 0 0 / 0.45);
+    --scrim: rgb(0 0 0 / 0.55);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='sombre'] {
+  --paper: #121814;
+  --paper-2: #18201b;
+  --card: #1c2520;
+  --ink: #eef0e8;
+  --ink-2: #b5bfb6;
+  --ink-3: #849087;
+  --line: #2b362f;
+  --leaf: #6fbf93;
+  --leaf-2: #8fd3ab;
+  --leaf-soft: #1f3a2b;
+  --clay: #ec8a63;
+  --clay-soft: #3d2419;
+  --mustard: #e6b85c;
+  --mustard-soft: #3a2f17;
+  --sky: #8db0ea;
+  --on-accent: #0f1511;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 10px 30px rgb(0 0 0 / 0.45);
+  --scrim: rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
