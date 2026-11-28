@@ -61,3 +61,7 @@ L'état est validé à chaque chargement (`src/storage/schema.ts`) : une ligne a
 - Synchronisation en temps réel entre les téléphones du foyer (nécessite un petit serveur, par ex. une base partagée).
 - Scan des codes-barres pour ajouter un produit.
 - Prix et budget par course.
+
+## Publier
+
+Le dépôt contient deux workflows : `ci.yml` (qualité, bloque les fusions) et `pages.yml` (publication sur GitHub Pages après une CI verte sur `main`). Pour l'activer : *Settings → Pages → Source : GitHub Actions*. Sur le téléphone, ouvrir l'adresse puis « Ajouter à l'écran d'accueil » : Panier s'installe comme une appli et fonctionne hors ligne.
