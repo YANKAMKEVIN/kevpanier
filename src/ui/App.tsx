@@ -8,6 +8,8 @@ import { HistoryScreen } from './screens/HistoryScreen';
 import { HouseholdScreen } from './screens/HouseholdScreen';
 import { ImportSharedSheet } from './screens/ImportSharedSheet';
 import { activeList } from '../domain/reducer';
+import { codeFromHash, formatCode } from '../sync/code';
+import { JoinSheet } from './screens/household/SyncSection';
 
 export type Tab = 'liste' | 'menus' | 'historique' | 'foyer';
 const TABS: { id: Tab; label: string; Icon: typeof IconList }[] = [
@@ -28,14 +30,16 @@ function sharedCode(): string | null {
 }
 
 export function App() {
-  const { state } = useStore();
+  const { state, sync } = useStore();
+  const [invite, setInvite] = useState<string | null>(() => codeFromHash(location.hash));
   const [tab, setTab] = useState<Tab>(tabFromHash);
   const [shared, setShared] = useState<string | null>(sharedCode);
 
   useEffect(() => {
     const onHash = () => {
       setShared(sharedCode());
-      if (!sharedCode()) setTab(tabFromHash());
+      setInvite(codeFromHash(location.hash));
+      if (!sharedCode() && !codeFromHash(location.hash)) setTab(tabFromHash());
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -76,6 +80,21 @@ export function App() {
         ))}
       </nav>
       <Toasts />
+      {invite && sync.available && (
+        <JoinSheet
+          initial={formatCode(invite)}
+          onClose={() => {
+            setInvite(null);
+            history.replaceState(null, '', location.pathname + location.search);
+          }}
+          onJoin={(c) => {
+            sync.join(c);
+            setInvite(null);
+            history.replaceState(null, '', `${location.pathname}${location.search}#foyer`);
+            go('foyer');
+          }}
+        />
+      )}
       {shared && (
         <ImportSharedSheet
           code={shared}

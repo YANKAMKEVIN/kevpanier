@@ -7,6 +7,7 @@ import { AisleOrderSection } from './household/AisleOrderSection';
 import { PreferencesSection } from './household/PreferencesSection';
 import { BackupSection } from './household/BackupSection';
 import { AboutSection } from './household/AboutSection';
+import { SyncSection } from './household/SyncSection';
 
 /** Réglages du foyer : membres, parcours du magasin, préférences, sauvegarde. */
 export function HouseholdScreen() {
@@ -26,6 +27,7 @@ export function HouseholdScreen() {
         </button>
       </header>
 
+      <SyncSection />
       <MembersSection />
       <AisleOrderSection />
       <PreferencesSection />

@@ -530,7 +530,8 @@
   padding: 0 8px;
 }
 
-.foyer-backup {
+.foyer-backup,
+.foyer-sync {
   padding: 14px;
 }
 
@@ -651,4 +652,51 @@
 
 .foyer-about-list li + li {
   margin-top: 4px;
+}
+
+/* ——— Partage en direct ——— */
+.sync-status.attente {
+  color: var(--ink-2);
+}
+.sync-status.attente .sync-dot {
+  background: var(--mustard);
+}
+.sync-status.alerte {
+  color: var(--clay);
+}
+.sync-dot {
+  width: 12px;
+  height: 12px;
+  margin-inline: 4px;
+}
+.sync-status:not(.attente):not(.alerte) .sync-dot {
+  box-shadow: 0 0 0 0 currentColor;
+  animation: sync-pouls 2.4s ease-out infinite;
+}
+@keyframes sync-pouls {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sync-dot {
+    animation: none !important;
+  }
+}
+.sync-code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.sync-input {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.foyer-sync .foyer-hint {
+  margin: 6px 0 12px;
 }

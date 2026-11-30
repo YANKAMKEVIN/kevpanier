@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "$app": {
+      "$code": {
+        "docs": {
+          ".read": "($app === 'panier' || $app === 'foyer') && $code.matches(/^[2-9A-HJKMNP-Z]{12}$/)",
+          "$cle": {
+            ".write": "($app === 'panier' || $app === 'foyer') && $code.matches(/^[2-9A-HJKMNP-Z]{12}$/) && $cle.length <= 200",
+            ".validate": "newData.hasChildren(['at', 'device'])",
+            "at": { ".validate": "newData.isNumber() && newData.val() > 0" },
+            "device": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "data": { ".validate": "newData.isString() && newData.val().length <= 20000" },
+            "$autre": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
