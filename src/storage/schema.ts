@@ -19,14 +19,14 @@ const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const oneOf = <T extends string>(v: unknown, values: readonly T[], fallback: T): T => ((values as readonly unknown[]).includes(v) ? (v as T) : fallback);
 const ids = (v: unknown): Id[] => arr(v).filter((x): x is string => typeof x === 'string');
 
-function quantity(v: unknown): Quantity | null {
+export function quantity(v: unknown): Quantity | null {
   if (!isObj(v)) return null;
   const amount = num(v.amount, NaN);
   if (!(amount > 0) || amount > 100_000) return null;
   return { amount, unit: oneOf<Unit>(v.unit, UNITS, 'pièce') };
 }
 
-function item(v: unknown): Item | null {
+export function item(v: unknown): Item | null {
   if (!isObj(v)) return null;
   const id = str(v.id);
   const name = str(v.name).trim();
@@ -47,7 +47,7 @@ function item(v: unknown): Item | null {
   };
 }
 
-function list(v: unknown): ShoppingList | null {
+export function list(v: unknown): ShoppingList | null {
   if (!isObj(v)) return null;
   const id = str(v.id);
   if (!id) return null;
@@ -65,7 +65,7 @@ function list(v: unknown): ShoppingList | null {
   };
 }
 
-function trip(v: unknown): Trip | null {
+export function trip(v: unknown): Trip | null {
   if (!isObj(v)) return null;
   const id = str(v.id);
   if (!id) return null;
@@ -102,7 +102,7 @@ function recipe(v: unknown): Recipe | null {
   };
 }
 
-function member(v: unknown): Member | null {
+export function member(v: unknown): Member | null {
   if (!isObj(v)) return null;
   const id = str(v.id);
   const name = str(v.name).trim();

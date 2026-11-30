@@ -31,6 +31,6 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['tests/unit/**/*.test.{ts,tsx}'],
     setupFiles: ['tests/unit/setup.ts'],
-    coverage: { include: ['src/domain/**', 'src/storage/**'] },
+    coverage: { include: ['src/domain/**', 'src/storage/**', 'src/sync/**'] },
   },
 });

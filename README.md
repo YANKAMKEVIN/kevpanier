@@ -8,6 +8,7 @@ Panier est la liste de courses de toute la famille, pensée pour le téléphone 
 - **Mode magasin** : écran toujours allumé, gros boutons, une touche met l'article au panier. « Terminer » archive la course.
 - **Historique et suggestions** : Panier apprend le rythme du foyer (« lait : tous les 4 jours environ ») et propose ce qu'il faut racheter.
 - **Menus de la semaine** : 28 recettes familiales (lasagnes, poulet DG, mafé, ndolé…) et les vôtres ; un menu de la semaine génère la liste des ingrédients, mise à l'échelle des portions et additionnée.
+- **Partage en direct** : la même liste sur le téléphone de chaque membre du foyer ; un article ajouté ou coché apparaît aussitôt chez les autres, et ce qui est fait hors ligne part au retour du réseau. Serveur : Firebase Realtime Database en offre gratuite, sans SDK (voir [docs/PARTAGE.md](docs/PARTAGE.md)).
 - **Toute la famille** : membres du foyer, plusieurs listes (Supermarché, Marché, Pharmacie…), partage d'une liste par texte (SMS, WhatsApp) ou par lien Panier qui l'importe sur l'autre téléphone — sans serveur.
 - **Vos données restent chez vous** : sauvegarde automatique sur l'appareil, copie de secours, export/import de fichier.
 
@@ -41,6 +42,7 @@ src/
   domain/     logique pure et testée : types, réducteur, saisie, quantités, rayons, suggestions, menus, dates
   data/       catalogue de produits et recettes livrées
   storage/    schéma versionné + migrations, validation défensive, persistance avec copie de secours, partage
+  sync/       partage en direct : moteur (révisions, la plus récente gagne), découpage de l'état, transports
   ui/         Preact : store (contexte), écrans, composants, icônes dessinées
   styles/     jetons de design (clair/sombre) et styles par écran
   sw-template.js  service worker « hors ligne d'abord », généré au build avec la liste exacte des fichiers
@@ -58,7 +60,6 @@ L'état est validé à chaque chargement (`src/storage/schema.ts`) : une ligne a
 
 ## Pistes suivantes
 
-- Synchronisation en temps réel entre les téléphones du foyer (nécessite un petit serveur, par ex. une base partagée).
 - Scan des codes-barres pour ajouter un produit.
 - Prix et budget par course.
 
