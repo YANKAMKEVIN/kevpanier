@@ -112,6 +112,8 @@ test('ouvrir un lien de partage importe la liste', async ({ page }) => {
   await input(page).fill('farine');
   await input(page).press('Enter');
   await page.getByRole('button', { name: 'Partager la liste' }).click();
+  // Le lien est compressé en tâche de fond : le bouton reste inactif jusque-là.
+  await expect(page.getByRole('button', { name: 'Envoyer un lien Panier' })).toBeEnabled();
   const code = await page.evaluate(async () => {
     // Récupère le lien construit par la feuille de partage via le presse-papiers simulé.
     return new Promise<string>((resolve) => {
